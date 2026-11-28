@@ -5,11 +5,11 @@ import { generateInvoicePDF } from "./generateInvoice.js";
  * Creates nodemailer transporter using environment variables or standard Gmail SMTP
  */
 function createTransporter() {
-  const user = process.env.EMAIL_USER || process.env.SMTP_USER;
+  const user = process.env.EMAIL_USER || process.env.SMTP_USER || "geetha300497@gmail.com";
   const pass = process.env.EMAIL_PASS || process.env.SMTP_PASS;
 
-  if (!user || !pass) {
-    console.warn("⚠️ Email service: EMAIL_USER or EMAIL_PASS not set in .env. Email dispatch skipped.");
+  if (!pass) {
+    console.warn("⚠️ Email service: EMAIL_PASS not set in .env. Email dispatch skipped.");
     return null;
   }
 
@@ -17,22 +17,32 @@ function createTransporter() {
     service: "gmail",
     auth: {
       user: user,
-      pass: pass,
+      pass: pass.replace(/\s+/g, ""), // strip any spaces if user pasted 16-char app password with spaces
     },
   });
 }
 
 /**
- * Sends newly created client bill and invoice PDF to target email
- * Default destination: geetha300497@gmail.com
+ * Sends newly created client bill and invoice PDF to target email.
+ * - If client provided an email: sends directly to client and CC's geetha300497@gmail.com
+ * - If client did not provide an email: sends directly to geetha300497@gmail.com
  */
 export async function sendBillNotificationEmail(bill, profilePicBuffer) {
-  const recipient = process.env.NOTIFICATION_EMAIL || "geetha300497@gmail.com";
+  const gymAdminEmail = process.env.NOTIFICATION_EMAIL || "geetha300497@gmail.com";
+  const clientEmail =
+    bill.email && typeof bill.email === "string" && bill.email.trim().includes("@")
+      ? bill.email.trim()
+      : null;
+
+  const toAddress = clientEmail || gymAdminEmail;
+  const ccAddress = clientEmail ? gymAdminEmail : undefined;
 
   try {
     const transporter = createTransporter();
     if (!transporter) {
-      console.log(`ℹ️ Bill created for ${bill.client} (${bill.memberId}), but email was not sent because EMAIL_USER / EMAIL_PASS is not yet configured in backend/.env.`);
+      console.log(
+        `ℹ️ Bill created for ${bill.client} (${bill.memberId}), but email was not sent because EMAIL_PASS is not configured in backend/.env.`
+      );
       return { success: false, reason: "Credentials not configured" };
     }
 
@@ -50,26 +60,43 @@ export async function sendBillNotificationEmail(bill, profilePicBuffer) {
     const paid = Number(bill.amountPaid) || 0;
     const balance = Number(bill.balance) || 0;
 
+    const isClientRecipient = Boolean(clientEmail);
+    const subject = isClientRecipient
+      ? `🧾 One Life Fitness Studio - Your Membership Invoice (${bill.memberId || "Member"})`
+      : `🧾 New Client Bill Saved: ${bill.client} (ID: ${bill.memberId})`;
+
+    const greeting = isClientRecipient
+      ? `Dear <strong style="color: #111827; text-transform: capitalize;">${bill.client || "Member"}</strong>,`
+      : `Hello Admin,`;
+
+    const introText = isClientRecipient
+      ? `Thank you for joining <strong>One Life Fitness Studio</strong>! Your registration is confirmed. Here is the summary of your membership and payment:`
+      : `A new client bill has been successfully created in the system. Here are the details:`;
+
     const mailOptions = {
-      from: `"One Life Fitness Studio" <${process.env.EMAIL_USER || "noreply@onelife.com"}>`,
-      to: recipient,
-      subject: `🧾 New Client Bill Saved: ${bill.client} (ID: ${bill.memberId})`,
+      from: `"One Life Fitness Studio" <${process.env.EMAIL_USER || "geetha300497@gmail.com"}>`,
+      to: toAddress,
+      cc: ccAddress,
+      subject: subject,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-          <div style="background-color: #f59e0b; padding: 20px; text-align: center; color: #ffffff;">
+          <div style="background-color: #f59e0b; padding: 22px; text-align: center; color: #ffffff;">
             <h1 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: 0.5px;">ONE LIFE FITNESS STUDIO</h1>
-            <p style="margin: 4px 0 0; font-size: 13px; opacity: 0.9;">New Client Registration & Billing Notification</p>
+            <p style="margin: 4px 0 0; font-size: 13px; opacity: 0.95;">Official Membership Invoice & Receipt</p>
           </div>
           
           <div style="padding: 24px; background-color: #ffffff;">
             <p style="font-size: 15px; color: #374151; margin-top: 0;">
-              Hello, a new client bill has been successfully created in the system. Here are the details:
+              ${greeting}
+            </p>
+            <p style="font-size: 14px; color: #4b5563; line-height: 1.5;">
+              ${introText}
             </p>
             
-            <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px;">
+            <table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px;">
               <tr style="background-color: #f9fafb;">
                 <td style="padding: 10px; border: 1px solid #e5e7eb; font-weight: bold; color: #4b5563; width: 40%;">Member ID</td>
-                <td style="padding: 10px; border: 1px solid #e5e7eb; color: #111827; font-weight: bold; color: #d97706;">${bill.memberId || "-"}</td>
+                <td style="padding: 10px; border: 1px solid #e5e7eb; font-weight: bold; color: #d97706;">${bill.memberId || "-"}</td>
               </tr>
               <tr>
                 <td style="padding: 10px; border: 1px solid #e5e7eb; font-weight: bold; color: #4b5563;">Client Name</td>
@@ -95,14 +122,22 @@ export async function sendBillNotificationEmail(bill, profilePicBuffer) {
                 <td style="padding: 10px; border: 1px solid #e5e7eb; font-weight: bold; color: #4b5563;">Package Price</td>
                 <td style="padding: 10px; border: 1px solid #e5e7eb; color: #111827;">₹${price}</td>
               </tr>
-              <tr>
+              ${
+                admission > 0
+                  ? `<tr>
                 <td style="padding: 10px; border: 1px solid #e5e7eb; font-weight: bold; color: #4b5563;">Admission Charges</td>
                 <td style="padding: 10px; border: 1px solid #e5e7eb; color: #111827;">₹${admission}</td>
-              </tr>
-              <tr style="background-color: #f9fafb;">
+              </tr>`
+                  : ""
+              }
+              ${
+                discount > 0
+                  ? `<tr style="background-color: #f9fafb;">
                 <td style="padding: 10px; border: 1px solid #e5e7eb; font-weight: bold; color: #4b5563;">Discount</td>
                 <td style="padding: 10px; border: 1px solid #e5e7eb; color: #111827;">₹${discount}</td>
-              </tr>
+              </tr>`
+                  : ""
+              }
               <tr style="background-color: #ecfdf5;">
                 <td style="padding: 10px; border: 1px solid #e5e7eb; font-weight: bold; color: #047857;">Amount Paid</td>
                 <td style="padding: 10px; border: 1px solid #e5e7eb; color: #047857; font-weight: bold;">₹${paid} (${bill.initialPaymentMode || "Cash"})</td>
@@ -113,13 +148,19 @@ export async function sendBillNotificationEmail(bill, profilePicBuffer) {
               </tr>
             </table>
 
-            <p style="font-size: 13px; color: #6b7280; margin-top: 20px;">
-              📎 The official invoice PDF is attached to this email for your records.
+            <p style="font-size: 13px; color: #4b5563; margin-top: 18px; line-height: 1.4;">
+              📎 <strong>Attached Invoice:</strong> The official tax invoice PDF is attached to this email. You can download and keep it for your records.
             </p>
+
+            <div style="margin-top: 24px; padding: 14px; background-color: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 4px;">
+              <p style="margin: 0; font-size: 12px; color: #92400e;">
+                For any support or query, please contact <strong>One Life Fitness Studio</strong> at <strong>97907 10332</strong> or email <strong>geetha300497@gmail.com</strong>.
+              </p>
+            </div>
           </div>
           
-          <div style="background-color: #f3f4f6; padding: 12px; text-align: center; font-size: 12px; color: #9ca3af;">
-            One Life Fitness Studio • Official Gym Management System
+          <div style="background-color: #f3f4f6; padding: 14px; text-align: center; font-size: 12px; color: #9ca3af;">
+            One Life Fitness Studio • Fitness • Health • Community
           </div>
         </div>
       `,
@@ -135,7 +176,9 @@ export async function sendBillNotificationEmail(bill, profilePicBuffer) {
     };
 
     const info = await transporter.sendMail(mailOptions);
-    console.log(`✅ Invoice email sent to ${recipient} (Message ID: ${info.messageId})`);
+    console.log(
+      `✅ Invoice email sent to ${toAddress}${ccAddress ? ` (CC: ${ccAddress})` : ""} (Message ID: ${info.messageId})`
+    );
     return { success: true, messageId: info.messageId };
   } catch (error) {
     console.error("❌ Error sending invoice email:", error.message);
