@@ -27,7 +27,7 @@ export const generateCurrentPackageBillDoc = async (client: any) => {
       "Address: Nagajothi Campus, Ilayarasanendal Road, (Opposite EB office),",
       "Nadarajapuram, Kovilpatti, Tamilnadu - 628502",
       "Phone: +91 97907 10332",
-      "Email: elitefitnesskvp@gmail.com",
+      "Email: geetha300497@gmail.com",
     ],
     50,
     24

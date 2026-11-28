@@ -1,4 +1,10 @@
+import fs from "fs";
+import path from "path";
 import PDFDocument from "pdfkit";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export function generateInvoicePDF(bill, profilePicBuffer) {
   return new Promise((resolve, reject) => {
@@ -12,26 +18,42 @@ export function generateInvoicePDF(bill, profilePicBuffer) {
       const leftX = doc.page.margins.left;
       let y = 36;
 
-      // ---------- Header ----------
-      const logoSize = 84;
-
-      if (bill.companyLogoBuffer) {
-        try {
-          doc.image(bill.companyLogoBuffer, leftX, y, { width: logoSize, height: logoSize });
-        } catch (e) {}
-      } else {
-        doc.rect(leftX, y, logoSize, logoSize).stroke();
+      // ---------- Header Logo ----------
+      let logoBuffer = bill.companyLogoBuffer;
+      if (!logoBuffer) {
+        const logoPath = path.resolve(__dirname, "../assets/logo.png");
+        const altLogoPath = path.resolve(__dirname, "../../frontend/src/assets/logo.jpeg");
+        if (fs.existsSync(logoPath)) {
+          logoBuffer = fs.readFileSync(logoPath);
+        } else if (fs.existsSync(altLogoPath)) {
+          logoBuffer = fs.readFileSync(altLogoPath);
+        }
       }
 
-      const rightBlockX = leftX + pageWidth - 300;
-      doc.font("Helvetica").fontSize(9).fillColor("#000");
+      if (logoBuffer) {
+        try {
+          doc.image(logoBuffer, leftX, y, { fit: [130, 52] });
+        } catch (e) {
+          console.error("⚠️ Failed to draw logo in PDF:", e);
+        }
+      }
 
-      doc.text("One Life Fitness Studio", rightBlockX, y, { width: 300, align: "right" });
-      doc.text("Phone: +91 97907 10332", rightBlockX, y + 12, { width: 300, align: "right" });
-      doc.text("Website: https://www.samplefitness.com", rightBlockX, y + 24, { width: 300, align: "right" });
-      doc.text("E-Mail: samplefitness@mail.com", rightBlockX, y + 36, { width: 300, align: "right" });
+      // ---------- Header Gym Details ----------
+      const rightBlockX = leftX + pageWidth - 340;
+      doc.font("Helvetica-Bold").fontSize(12).fillColor("#111827");
+      doc.text("One Life Fitness Studio", rightBlockX, y, { width: 340, align: "right" });
 
-      y += Math.max(logoSize, 60) + 16;
+      doc.font("Helvetica").fontSize(9).fillColor("#4b5563");
+      doc.text(
+        "Nagajothi Campus, Ilayarasanendal Road, Kovilpatti - 628502",
+        rightBlockX,
+        y + 16,
+        { width: 340, align: "right" }
+      );
+      doc.text("Phone: +91 97907 10332", rightBlockX, y + 28, { width: 340, align: "right" });
+      doc.text("Email: geetha300497@gmail.com", rightBlockX, y + 40, { width: 340, align: "right" });
+
+      y += 68;
 
       // ---------- Section Bar Style (Yellow) ----------
       const sectionBarHeight = 14;
@@ -100,7 +122,11 @@ export function generateInvoicePDF(bill, profilePicBuffer) {
         ["Other Charges:", formatR(adm)],
         ["Discount:", formatR(discountAmt)],
         ["TAX :", formatR(taxAmt)],
-        ["First amount paid : Via " + (bill.paymentMethodDetail || "Cash"), formatR(paidAmt)],
+        [
+          "First amount paid : Via " +
+            (bill.initialPaymentMode || bill.paymentMethodDetail || "Cash"),
+          formatR(paidAmt),
+        ],
       ];
 
       doc.font("Helvetica").fontSize(10);
@@ -167,10 +193,15 @@ export function generateInvoicePDF(bill, profilePicBuffer) {
           align: "center",
         });
 
-      doc.font("Helvetica").fontSize(10).text("Sample Fitness Center", leftX, doc.page.height - 72, {
-        width: pageWidth,
-        align: "center",
-      });
+      doc.font("Helvetica").fontSize(10).fillColor("#6b7280").text(
+        "One Life Fitness Studio • All rights reserved",
+        leftX,
+        doc.page.height - 50,
+        {
+          width: pageWidth,
+          align: "center",
+        }
+      );
 
       if (profilePicBuffer) {
         try {
@@ -196,7 +227,20 @@ function formatDate(dateInput) {
 }
 
 function monthName(idx) {
-  return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][idx] || "";
+  return [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ][idx] || "";
 }
 
 function safeNum(v) {
