@@ -17,6 +17,7 @@ import expenseRoutes from "./routes/expenseRoutes.js";
 import trainerPayslipRoutes from "./routes/trainerPayslipRoutes.js";
 import multer from "multer"; // ✅ use ES Module import instead of require
 import path from "path";
+import fs from "fs";
 import { fileURLToPath } from "url"; // ✅ Needed for __dirname in ESM
 
 dotenv.config();
@@ -59,6 +60,25 @@ app.use("/api/packages", packageRoutes);
 app.use("/api/expenses", expenseRoutes);
 app.use("/api/trainer-payslips", trainerPayslipRoutes);
 app.use("/api/payslips", trainerPayslipRoutes);
+
+// ✅ Serve static frontend build if dist folder exists
+const frontendDist = path.join(__dirname, "../frontend/dist");
+const localDist = path.join(__dirname, "dist");
+
+if (fs.existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+  app.get("*", (req, res, next) => {
+    if (req.path.startsWith("/api") || req.path.startsWith("/uploads")) return next();
+    res.sendFile(path.join(frontendDist, "index.html"));
+  });
+} else if (fs.existsSync(localDist)) {
+  app.use(express.static(localDist));
+  app.get("*", (req, res, next) => {
+    if (req.path.startsWith("/api") || req.path.startsWith("/uploads")) return next();
+    res.sendFile(path.join(localDist, "index.html"));
+  });
+}
+
 // Database connection
 mongoose
   .connect(process.env.MONGO_URI)
