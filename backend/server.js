@@ -2,12 +2,11 @@ import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
-import dns from "dns";
+import path from "path";
+import fs from "fs";
+import { fileURLToPath } from "url";
+import multer from "multer";
 
-// ✅ Fix MongoDB Atlas SRV DNS resolution on Linux VPS
-try {
-  dns.setServers(["8.8.8.8", "1.1.1.1"]);
-} catch (e) {}
 import authRoutes from "./routes/authRoutes.js";
 import inquiryRoutes from "./routes/inquiryRoutes.js";
 import trainerRoutes from "./routes/trainerRoutes.js";
@@ -17,21 +16,17 @@ import groupClassRoutes from "./routes/groupClassRoutes.js";
 import ptRoutes from "./routes/ptRoutes.js";
 import subRoutes from "./routes/subscriptionRoutes.js";
 import followupRoutes from "./routes/followupRoutes.js";
-import gymBillRoutes from "./routes/gymBillRoutes.js"; // ✅ Make sure this file exists
+import gymBillRoutes from "./routes/gymBillRoutes.js";
 import packageRoutes from "./routes/packageRoutes.js";
 import expenseRoutes from "./routes/expenseRoutes.js";
 import trainerPayslipRoutes from "./routes/trainerPayslipRoutes.js";
-import multer from "multer"; // ✅ use ES Module import instead of require
-import path from "path";
-import fs from "fs";
-import { fileURLToPath } from "url"; // ✅ Needed for __dirname in ESM
 
-dotenv.config();
-const app = express();
-
-// ✅ Fix __dirname usage in ES modules
+// ✅ Fix __dirname usage in ES modules & load .env reliably
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+dotenv.config({ path: path.join(__dirname, ".env") });
+
+const app = express();
 
 // Middleware
 app.use(cors({ origin: "*" }));
@@ -90,9 +85,10 @@ if (fs.existsSync(frontendDist)) {
 }
 
 // Database connection
+console.log("Connecting to MongoDB:", process.env.MONGO_URI ? "URI provided" : "ERROR: MONGO_URI is missing");
 mongoose
   .connect(process.env.MONGO_URI)
-  .then(() => console.log("✅ MongoDB Connected"))
+  .then((conn) => console.log(`✅ MongoDB Connected to Atlas (${conn.connection.name})`))
   .catch((err) => console.error("❌ MongoDB Connection Failed:", err));
 
 // Start server
