@@ -96,7 +96,7 @@ export default function Birthday() {
   };
 
   const handleWishWhatsApp = (client: GymBill) => {
-    const message = `Dear ${client.client || "Member"}, wishing you a very Happy Birthday! 🎂🎉 May this year bring you great health, happiness, strength, and fitness success! Warm wishes from One Life Fitness Studio! 🏋️‍♂️💪`;
+    const message = `Dear ${client.client || "Member"}, wishing you a very Happy Birthday! 🎂🎉 May this year bring you great health, happiness, strength, and fitness success! Warm wishes from one2life fitness studio 1! 🏋️‍♂️💪`;
     openDirectWhatsApp(client.contactNumber, message);
   };
 

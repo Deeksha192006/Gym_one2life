@@ -571,14 +571,14 @@ const fetchTrainers = async () => {
 
       const message = `✅ *Membership Renewal Successful!* 🎉\n\n` +
         `Hi *${updatedClient.client}* (Member ID: *${updatedClient.memberId || "N/A"}*),\n\n` +
-        `Your gym membership has been renewed successfully at *One Life*! 💪🏋️‍♂️\n\n` +
+        `Your gym membership has been renewed successfully at *one2life*! 💪🏋️‍♂️\n\n` +
         `📦 *Package:* ${updatedClient.package || "Membership Package"}\n` +
         `📅 *Valid From:* ${updatedClient.joiningDate}\n` +
         `📅 *Valid Till:* ${updatedClient.endDate}\n` +
         `💰 *Amount Paid:* ₹${updatedClient.amountPaid}${ptText}${balanceText}\n\n` +
         `📎 Please find your invoice attached to this message.\n\n` +
-        `Thank you for renewing your journey with *One Life*! Stay fit & strong! 💪🏋️‍♂️\n` +
-        `— *One Life*`;
+        `Thank you for renewing your journey with *one2life*! Stay fit & strong! 💪🏋️‍♂️\n` +
+        `— *one2life*`;
 
       const waLink = getDirectWhatsAppUrl(updatedClient.contactNumber, message);
 
@@ -718,7 +718,7 @@ const handleDownloadPDF = async () => {
 
 const sendWhatsAppReminder = async (client: GymBill) => {
   try {
-    const message = `🔔 *Subscription Expiry Reminder*\n\nHi *${client.client}* (Member ID: *${client.memberId || "N/A"}*),\n\nYour gym membership (${client.package || "Package"}) at *One Life* is expiring / has expired on *${client.endDate}*.\n\nPlease renew your membership to continue your fitness journey without interruption. 💪🏋️‍♂️\n\nThank you!\nOne Life`;
+    const message = `🔔 *Subscription Expiry Reminder*\n\nHi *${client.client}* (Member ID: *${client.memberId || "N/A"}*),\n\nYour gym membership (${client.package || "Package"}) at *one2life* is expiring / has expired on *${client.endDate}*.\n\nPlease renew your membership to continue your fitness journey without interruption. 💪🏋️‍♂️\n\nThank you!\none2life`;
 
     // Directly redirect into client's WhatsApp chat without manual searching
     openDirectWhatsApp(client.contactNumber, message);

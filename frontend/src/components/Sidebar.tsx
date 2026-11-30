@@ -1,13 +1,13 @@
-import { 
-  LayoutDashboard, 
-  HelpCircle, 
-  RefreshCcw, 
-  FileText, 
-  Activity, 
-  Dumbbell, 
-  UserCog, 
-  Cake, 
-  Heart, 
+import {
+  LayoutDashboard,
+  HelpCircle,
+  RefreshCcw,
+  FileText,
+  Activity,
+  Dumbbell,
+  UserCog,
+  Cake,
+  Heart,
   LogOut,
   Wallet
 } from "lucide-react";
@@ -42,20 +42,20 @@ export default function Sidebar({ currentPage, onNavigate, onLogout }: SidebarPr
       bg-white text-gray-800 h-screen flex flex-col shadow-md border-r border-gray-200
       w-16 md:w-64 transition-all duration-300
     ">
-      
+
       {/* 🔷 Logo Section */}
       <div className="p-3 md:py-4 md:px-4 border-b border-gray-200 flex items-center justify-center md:justify-start gap-3 bg-gradient-to-r from-yellow-50/60 to-white">
         <img 
           src={logo} 
-          alt="One Life Logo" 
+          alt="one2life Logo" 
           className="w-12 h-12 md:w-24 md:h-14 object-contain transition-transform duration-200 hover:scale-105" 
         />
         <div className="hidden md:flex flex-col">
           <h1 className="text-lg font-black text-gray-900 tracking-tight leading-tight">
-            One Life
+            one2life
           </h1>
           <span className="text-[10px] font-bold text-yellow-600 tracking-wider uppercase">
-            Fitness Studio
+            fitness studio 1
           </span>
         </div>
       </div>
@@ -68,11 +68,10 @@ export default function Sidebar({ currentPage, onNavigate, onLogout }: SidebarPr
             <button
               key={item.id}
               onClick={() => onNavigate(item.id)}
-              className={`w-full flex items-center justify-center md:justify-start gap-3 px-2 md:px-4 py-2 rounded-md transition-all text-sm ${
-                currentPage === item.id
-                  ? "bg-yellow-100 text-yellow-700 font-semibold"
-                  : "text-gray-700 hover:bg-yellow-50 hover:text-yellow-600"
-              }`}
+              className={`w-full flex items-center justify-center md:justify-start gap-3 px-2 md:px-4 py-2 rounded-md transition-all text-sm ${currentPage === item.id
+                ? "bg-yellow-100 text-yellow-700 font-semibold"
+                : "text-gray-700 hover:bg-yellow-50 hover:text-yellow-600"
+                }`}
             >
               <Icon size={20} />
               <span className="hidden md:inline">{item.label}</span>
@@ -83,7 +82,7 @@ export default function Sidebar({ currentPage, onNavigate, onLogout }: SidebarPr
 
       {/* 🔷 Footer */}
       <div className="p-4 border-t border-gray-200 flex items-center justify-center md:justify-between">
-        
+
         <div className="flex items-center gap-2">
           <div className="w-6 h-6 rounded-full bg-yellow-400 flex items-center justify-center">
             <span className="text-xs font-bold text-white">A</span>

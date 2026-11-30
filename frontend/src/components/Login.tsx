@@ -57,17 +57,20 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
       <div className="relative z-10 bg-[#111827]/90 text-white shadow-2xl rounded-2xl p-8 w-full max-w-md">
         
         {/* Logo Section */}
-        <div className="flex flex-col items-center justify-center mb-6">
+        <div className="flex flex-col items-center justify-center mb-5">
           <img
             src={logo}
-            alt="One Life Logo"
+            alt="one2life Logo"
             className="w-36 h-24 mb-2 object-contain bg-white rounded-2xl p-2 shadow-xl border-2 border-yellow-400"
           />
         </div>
 
-        <h1 className="text-center text-yellow-400 mb-6 text-xl font-bold">
-          One Life
+        <h1 className="text-center text-yellow-400 mb-1 text-2xl font-black tracking-tight">
+          one2life
         </h1>
+        <p className="text-center text-yellow-500/90 text-xs font-bold tracking-widest uppercase mb-5">
+          fitness studio 1
+        </p>
 
         <p className="text-center text-gray-400 mb-6 text-sm">
           Login to continue to your dashboard

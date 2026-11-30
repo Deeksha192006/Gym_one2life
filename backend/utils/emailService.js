@@ -62,7 +62,7 @@ export async function sendBillNotificationEmail(bill, profilePicBuffer) {
 
     const isClientRecipient = Boolean(clientEmail);
     const subject = isClientRecipient
-      ? `🧾 One Life Fitness Studio - Your Membership Invoice (${bill.memberId || "Member"})`
+      ? `🧾 one2life fitness studio 1 - Your Membership Invoice (${bill.memberId || "Member"})`
       : `🧾 New Client Bill Saved: ${bill.client} (ID: ${bill.memberId})`;
 
     const greeting = isClientRecipient
@@ -70,18 +70,18 @@ export async function sendBillNotificationEmail(bill, profilePicBuffer) {
       : `Hello Admin,`;
 
     const introText = isClientRecipient
-      ? `Thank you for joining <strong>One Life Fitness Studio</strong>! Your registration is confirmed. Here is the summary of your membership and payment:`
+      ? `Thank you for joining <strong>one2life fitness studio 1</strong>! Your registration is confirmed. Here is the summary of your membership and payment:`
       : `A new client bill has been successfully created in the system. Here are the details:`;
 
     const mailOptions = {
-      from: `"One Life Fitness Studio" <${process.env.EMAIL_USER || "geetha300497@gmail.com"}>`,
+      from: `"one2life fitness studio 1" <${process.env.EMAIL_USER || "geetha300497@gmail.com"}>`,
       to: toAddress,
       cc: ccAddress,
       subject: subject,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
           <div style="background-color: #f59e0b; padding: 22px; text-align: center; color: #ffffff;">
-            <h1 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: 0.5px;">ONE LIFE FITNESS STUDIO</h1>
+            <h1 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: 0.5px;">ONE2LIFE FITNESS STUDIO 1</h1>
             <p style="margin: 4px 0 0; font-size: 13px; opacity: 0.95;">Official Membership Invoice & Receipt</p>
           </div>
           
@@ -154,13 +154,13 @@ export async function sendBillNotificationEmail(bill, profilePicBuffer) {
 
             <div style="margin-top: 24px; padding: 14px; background-color: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 4px;">
               <p style="margin: 0; font-size: 12px; color: #92400e;">
-                For any support or query, please contact <strong>One Life Fitness Studio</strong> at <strong>97907 10332</strong> or email <strong>geetha300497@gmail.com</strong>.
+                For any support or query, please contact <strong>one2life fitness studio 1</strong> at <strong>97907 10332</strong> or email <strong>geetha300497@gmail.com</strong>.
               </p>
             </div>
           </div>
           
           <div style="background-color: #f3f4f6; padding: 14px; text-align: center; font-size: 12px; color: #9ca3af;">
-            One Life Fitness Studio • Fitness • Health • Community
+            one2life fitness studio 1 • Fitness • Health • Community
           </div>
         </div>
       `,

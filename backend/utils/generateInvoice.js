@@ -41,7 +41,7 @@ export function generateInvoicePDF(bill, profilePicBuffer) {
       // ---------- Header Gym Details ----------
       const rightBlockX = leftX + pageWidth - 340;
       doc.font("Helvetica-Bold").fontSize(12).fillColor("#111827");
-      doc.text("One Life Fitness Studio", rightBlockX, y, { width: 340, align: "right" });
+      doc.text("one2life fitness studio 1", rightBlockX, y, { width: 340, align: "right" });
 
       doc.font("Helvetica").fontSize(9).fillColor("#4b5563");
       doc.text(
@@ -194,7 +194,7 @@ export function generateInvoicePDF(bill, profilePicBuffer) {
         });
 
       doc.font("Helvetica").fontSize(10).fillColor("#6b7280").text(
-        "One Life Fitness Studio • All rights reserved",
+        "one2life fitness studio 1 • All rights reserved",
         leftX,
         doc.page.height - 50,
         {

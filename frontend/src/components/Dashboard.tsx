@@ -204,12 +204,12 @@ const Dashboard: React.FC<DashboardProps> = ({ onNavigateToRenewal }) => {
   };
 
   const sendWish = (name: string, phone: string) => {
-    const message = `🎉 Happy Birthday ${name}! Stay strong and keep crushing your fitness goals 💪🔥\n\n— One Life`;
+    const message = `🎉 Happy Birthday ${name}! Stay strong and keep crushing your fitness goals 💪🔥\n\n— one2life`;
     openDirectWhatsApp(phone, message);
   };
 
   const sendAnniversaryWish = (name: string, phone: string) => {
-    const message = `💐 Happy Anniversary ${name}! Wishing you and your family good health, happiness, and continued success! Warm wishes from One Life Fitness Studio! 🏋️‍♂️❤️`;
+    const message = `💐 Happy Anniversary ${name}! Wishing you and your family good health, happiness, and continued success! Warm wishes from one2life fitness studio 1! 🏋️‍♂️❤️`;
     openDirectWhatsApp(phone, message);
   };
 
