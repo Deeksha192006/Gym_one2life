@@ -221,33 +221,7 @@ router.post("/", upload.single("profilePicture"), async (req, res) => {
   }
 });
 
-// ----------------
-// 📜 Get All Bills
-// ----------------
-router.get("/", async (req, res) => {
-  try {
-    let bills = await GymBill.find().sort({ _id: -1 });
 
-    bills = bills.map((bill) => {
-      const renewalTotal = (bill.renewalHistory || []).reduce(
-        (sum, r) => sum + (r.amountPaid || 0),
-        0
-      );
-
-      const totalPaidIncludingRenewals =
-        (bill.amountPaid || 0) + renewalTotal;
-
-      return {
-        ...bill._doc,
-        totalPaidIncludingRenewals,
-      };
-    });
-
-    res.status(200).json(bills);
-  } catch (error) {
-    res.status(500).json({ message: "Error fetching bills", error: error.message });
-  }
-});
 
 // ------------------
 // 🔁 Renew Membership

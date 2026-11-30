@@ -84,16 +84,21 @@ if (fs.existsSync(frontendDist)) {
   });
 }
 
-// Database connection
+// Database connection and server startup
 console.log("Connecting to MongoDB:", process.env.MONGO_URI ? "URI provided" : "ERROR: MONGO_URI is missing");
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then((conn) => console.log(`✅ MongoDB Connected to Atlas (${conn.connection.name})`))
-  .catch((err) => console.error("❌ MongoDB Connection Failed:", err));
 
-// Start server
-const PORT = process.env.PORT || 5100;
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server running on port ${PORT}`);
-});
+try {
+  const conn = await mongoose.connect(process.env.MONGO_URI, {
+    serverSelectionTimeoutMS: 5000,
+  });
+  console.log(`✅ MongoDB Connected to Atlas (${conn.connection.name})`);
+
+  const PORT = process.env.PORT || 5100;
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+  });
+} catch (err) {
+  console.error("❌ MongoDB Connection Failed:", err);
+  process.exit(1);
+}
 
