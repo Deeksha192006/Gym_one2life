@@ -67,15 +67,19 @@ const localDist = path.join(__dirname, "dist");
 
 if (fs.existsSync(frontendDist)) {
   app.use(express.static(frontendDist));
-  app.get("*", (req, res, next) => {
-    if (req.path.startsWith("/api") || req.path.startsWith("/uploads")) return next();
-    res.sendFile(path.join(frontendDist, "index.html"));
+  app.use((req, res, next) => {
+    if (req.method === "GET" && !req.path.startsWith("/api") && !req.path.startsWith("/uploads")) {
+      return res.sendFile(path.join(frontendDist, "index.html"));
+    }
+    next();
   });
 } else if (fs.existsSync(localDist)) {
   app.use(express.static(localDist));
-  app.get("*", (req, res, next) => {
-    if (req.path.startsWith("/api") || req.path.startsWith("/uploads")) return next();
-    res.sendFile(path.join(localDist, "index.html"));
+  app.use((req, res, next) => {
+    if (req.method === "GET" && !req.path.startsWith("/api") && !req.path.startsWith("/uploads")) {
+      return res.sendFile(path.join(localDist, "index.html"));
+    }
+    next();
   });
 }
 
