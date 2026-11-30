@@ -18,7 +18,7 @@ export const generateCurrentPackageBillDoc = async (client: any) => {
 
   doc.setFontSize(14);
   doc.setFont("helvetica", "bold");
-  doc.text("one2lifestyle fitness studio", 50, 18);
+  doc.text("One2lifestyle fitness studio", 50, 18);
 
   doc.setFontSize(9);
   doc.setFont("helvetica", "normal");
@@ -128,7 +128,7 @@ export const generateCurrentPackageBillDoc = async (client: any) => {
     14,
     278
   );
-  doc.text("one2lifestyle fitness studio", 90, 288);
+  doc.text("One2lifestyle fitness studio", 90, 288);
 
   return doc;
 };

@@ -269,7 +269,7 @@ const GymBillForm: React.FC = () => {
         : "";
 
       const greetingMsg =
-        `✅ *Welcome to one2lifestyle!* 💪🏋️‍♂️\n\n` +
+        `✅ *Welcome to One2lifestyle!* 💪🏋️‍♂️\n\n` +
         `Hi *${formData.client}* (Member ID: *${memberId || "N/A"}*),\n\n` +
         `Your membership has been created successfully!\n\n` +
         `📦 *Package:* ${formData.package || "Membership"}\n` +
@@ -277,7 +277,7 @@ const GymBillForm: React.FC = () => {
         `📅 *Valid Till:* ${formData.endDate}\n` +
         `💰 *Amount Paid:* ₹${Number(formData.amountPaid || 0).toLocaleString("en-IN")}${ptText}${balanceText}\n\n` +
         `We're excited to have you on board. Stay fit & crush your goals! 🔥\n` +
-        `— *one2lifestyle fitness studio*`;
+        `— *One2lifestyle fitness studio*`;
 
       const waWebLink = getDirectWhatsAppUrl(formData.contactNumber, greetingMsg);
       const waApiLink = getWhatsAppApiUrl(formData.contactNumber, greetingMsg);

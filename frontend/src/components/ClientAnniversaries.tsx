@@ -141,7 +141,7 @@ const ClientAnniversaries: React.FC = () => {
   };
 
   const handleWishWhatsApp = (c: Client) => {
-    const message = `Dear ${c.client || "Member"}, wishing you a very Happy Anniversary! 💐🥂 May your special day be filled with love, joy, good health, and fitness! Warm wishes from one2lifestyle fitness studio! 🏋️‍♂️❤️`;
+    const message = `Dear ${c.client || "Member"}, wishing you a very Happy Anniversary! 💐🥂 May your special day be filled with love, joy, good health, and fitness! Warm wishes from One2lifestyle fitness studio! 🏋️‍♂️❤️`;
     openDirectWhatsApp(c.contactNumber, message);
   };
 

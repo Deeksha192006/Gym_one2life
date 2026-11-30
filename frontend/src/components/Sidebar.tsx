@@ -52,7 +52,7 @@ export default function Sidebar({ currentPage, onNavigate, onLogout }: SidebarPr
         />
         <div className="hidden md:flex flex-col">
           <h1 className="text-lg font-black text-gray-900 tracking-tight leading-tight">
-            one2lifestyle
+            One2lifestyle
           </h1>
           <span className="text-[10px] font-bold text-yellow-600 tracking-wider uppercase">
             fitness studio

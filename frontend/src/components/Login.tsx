@@ -66,7 +66,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
         </div>
 
         <h1 className="text-center text-yellow-400 mb-1 text-2xl font-black tracking-tight">
-          one2lifestyle
+          One2lifestyle
         </h1>
         <p className="text-center text-yellow-500/90 text-xs font-bold tracking-widest uppercase mb-5">
           fitness studio

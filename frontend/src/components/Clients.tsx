@@ -571,14 +571,14 @@ const fetchTrainers = async () => {
 
       const message = `✅ *Membership Renewal Successful!* 🎉\n\n` +
         `Hi *${updatedClient.client}* (Member ID: *${updatedClient.memberId || "N/A"}*),\n\n` +
-        `Your gym membership has been renewed successfully at *one2lifestyle*! 💪🏋️‍♂️\n\n` +
+        `Your gym membership has been renewed successfully at *One2lifestyle*! 💪🏋️‍♂️\n\n` +
         `📦 *Package:* ${updatedClient.package || "Membership Package"}\n` +
         `📅 *Valid From:* ${updatedClient.joiningDate}\n` +
         `📅 *Valid Till:* ${updatedClient.endDate}\n` +
         `💰 *Amount Paid:* ₹${updatedClient.amountPaid}${ptText}${balanceText}\n\n` +
         `📎 Please find your invoice attached to this message.\n\n` +
-        `Thank you for renewing your journey with *one2lifestyle*! Stay fit & strong! 💪🏋️‍♂️\n` +
-        `— *one2lifestyle fitness studio*`;
+        `Thank you for renewing your journey with *One2lifestyle*! Stay fit & strong! 💪🏋️‍♂️\n` +
+        `— *One2lifestyle fitness studio*`;
 
       const waLink = getDirectWhatsAppUrl(updatedClient.contactNumber, message);
 
@@ -718,7 +718,7 @@ const handleDownloadPDF = async () => {
 
 const sendWhatsAppReminder = async (client: GymBill) => {
   try {
-    const message = `🔔 *Subscription Expiry Reminder*\n\nHi *${client.client}* (Member ID: *${client.memberId || "N/A"}*),\n\nYour gym membership (${client.package || "Package"}) at *one2lifestyle* is expiring / has expired on *${client.endDate}*.\n\nPlease renew your membership to continue your fitness journey without interruption. 💪🏋️‍♂️\n\nThank you!\none2lifestyle fitness studio`;
+    const message = `🔔 *Subscription Expiry Reminder*\n\nHi *${client.client}* (Member ID: *${client.memberId || "N/A"}*),\n\nYour gym membership (${client.package || "Package"}) at *One2lifestyle* is expiring / has expired on *${client.endDate}*.\n\nPlease renew your membership to continue your fitness journey without interruption. 💪🏋️‍♂️\n\nThank you!\nOne2lifestyle fitness studio`;
 
     // Directly redirect into client's WhatsApp chat without manual searching
     openDirectWhatsApp(client.contactNumber, message);

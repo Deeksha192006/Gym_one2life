@@ -62,7 +62,7 @@ export async function sendBillNotificationEmail(bill, profilePicBuffer) {
 
     const isClientRecipient = Boolean(clientEmail);
     const subject = isClientRecipient
-      ? `🧾 one2lifestyle fitness studio - Your Membership Invoice (${bill.memberId || "Member"})`
+      ? `🧾 One2lifestyle fitness studio - Your Membership Invoice (${bill.memberId || "Member"})`
       : `🧾 New Client Bill Saved: ${bill.client} (ID: ${bill.memberId})`;
 
     const greeting = isClientRecipient
@@ -70,11 +70,11 @@ export async function sendBillNotificationEmail(bill, profilePicBuffer) {
       : `Hello Admin,`;
 
     const introText = isClientRecipient
-      ? `Thank you for joining <strong>one2lifestyle fitness studio</strong>! Your registration is confirmed. Here is the summary of your membership and payment:`
+      ? `Thank you for joining <strong>One2lifestyle fitness studio</strong>! Your registration is confirmed. Here is the summary of your membership and payment:`
       : `A new client bill has been successfully created in the system. Here are the details:`;
 
     const mailOptions = {
-      from: `"one2lifestyle fitness studio" <${process.env.EMAIL_USER || "geetha300497@gmail.com"}>`,
+      from: `"One2lifestyle fitness studio" <${process.env.EMAIL_USER || "geetha300497@gmail.com"}>`,
       to: toAddress,
       cc: ccAddress,
       subject: subject,
@@ -154,13 +154,13 @@ export async function sendBillNotificationEmail(bill, profilePicBuffer) {
 
             <div style="margin-top: 24px; padding: 14px; background-color: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 4px;">
               <p style="margin: 0; font-size: 12px; color: #92400e;">
-                For any support or query, please contact <strong>one2lifestyle fitness studio</strong> at <strong>97907 10332</strong> or email <strong>geetha300497@gmail.com</strong>.
+                For any support or query, please contact <strong>One2lifestyle fitness studio</strong> at <strong>97907 10332</strong> or email <strong>geetha300497@gmail.com</strong>.
               </p>
             </div>
           </div>
           
           <div style="background-color: #f3f4f6; padding: 14px; text-align: center; font-size: 12px; color: #9ca3af;">
-            one2lifestyle fitness studio • Fitness • Health • Community
+            One2lifestyle fitness studio • Fitness • Health • Community
           </div>
         </div>
       `,
