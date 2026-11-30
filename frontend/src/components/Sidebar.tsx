@@ -47,15 +47,15 @@ export default function Sidebar({ currentPage, onNavigate, onLogout }: SidebarPr
       <div className="p-3 md:py-4 md:px-4 border-b border-gray-200 flex items-center justify-center md:justify-start gap-3 bg-gradient-to-r from-yellow-50/60 to-white">
         <img 
           src={logo} 
-          alt="one2life Logo" 
+          alt="one2lifestyle Logo" 
           className="w-12 h-12 md:w-24 md:h-14 object-contain transition-transform duration-200 hover:scale-105" 
         />
         <div className="hidden md:flex flex-col">
           <h1 className="text-lg font-black text-gray-900 tracking-tight leading-tight">
-            one2life
+            one2lifestyle
           </h1>
           <span className="text-[10px] font-bold text-yellow-600 tracking-wider uppercase">
-            fitness studio 1
+            fitness studio
           </span>
         </div>
       </div>

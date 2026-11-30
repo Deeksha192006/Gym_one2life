@@ -60,16 +60,16 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
         <div className="flex flex-col items-center justify-center mb-5">
           <img
             src={logo}
-            alt="one2life Logo"
+            alt="one2lifestyle Logo"
             className="w-36 h-24 mb-2 object-contain bg-white rounded-2xl p-2 shadow-xl border-2 border-yellow-400"
           />
         </div>
 
         <h1 className="text-center text-yellow-400 mb-1 text-2xl font-black tracking-tight">
-          one2life
+          one2lifestyle
         </h1>
         <p className="text-center text-yellow-500/90 text-xs font-bold tracking-widest uppercase mb-5">
-          fitness studio 1
+          fitness studio
         </p>
 
         <p className="text-center text-gray-400 mb-6 text-sm">
