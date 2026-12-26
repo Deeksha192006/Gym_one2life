@@ -10,6 +10,7 @@ import { formatWhatsAppPhone, getDirectWhatsAppUrl, openDirectWhatsApp, getWhats
 
 import logo from  "../assets/logo.jpeg"
 import { API_URI } from "../api/api";
+import { getClientStatusInfo, getEffectiveEndDate, isClientActive } from "../utils/clientStatus";
 
 interface GymBill {
   _id: string;
@@ -275,7 +276,11 @@ useEffect(() => {
     );
   }
   if (filters.package) filtered = filtered.filter((c) => c.package === filters.package);
-  if (filters.status) filtered = filtered.filter((c) => (c.status || "").toLowerCase() === filters.status.toLowerCase());
+  if (filters.status) {
+    filtered = filtered.filter((c) =>
+      filters.status.toLowerCase() === "active" ? isClientActive(c) : !isClientActive(c)
+    );
+  }
   if (filters.trainer)
   filtered = filtered.filter((c) => c.appointTrainer === filters.trainer);
   if (filters.endDate)
@@ -894,37 +899,8 @@ const sendWhatsAppReminder = async (client: GymBill) => {
   {filteredClients.length > 0 ? (
   filteredClients.map((client) => {
 
-      let effectiveEndDate = client.endDate?.trim();
-      if (!effectiveEndDate && Array.isArray(client.renewalHistory) && client.renewalHistory.length > 0) {
-        const latest = [...client.renewalHistory].reverse().find((r) => r.endDate?.trim());
-        if (latest) effectiveEndDate = latest.endDate.trim();
-      }
-
-      let statusText = "Inactive";
-      let statusColor = "text-red-600 font-semibold";
-
-      if (effectiveEndDate) {
-        const end = new Date(effectiveEndDate);
-        if (!isNaN(end.getTime())) {
-          const today = new Date();
-          today.setHours(0, 0, 0, 0);
-          end.setHours(0, 0, 0, 0);
-          const diffDays = Math.ceil(
-            (end.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)
-          );
-
-          if (diffDays < 0) {
-            statusText = "Expired";
-            statusColor = "text-red-600 font-semibold";
-          } else if (diffDays <= 3) {
-            statusText = "Need to Renew";
-            statusColor = "text-yellow-600 font-semibold";
-          } else {
-            statusText = "Active";
-            statusColor = "text-green-600 font-semibold";
-          }
-        }
-      }
+      const effectiveEndDate = getEffectiveEndDate(client);
+      const { label: statusText, colorClass: statusColor } = getClientStatusInfo(client);
 
       return (
         <React.Fragment key={client._id}>
@@ -951,7 +927,7 @@ const sendWhatsAppReminder = async (client: GymBill) => {
             <td className="py-1 px-2 text-xs">{client.contactNumber}</td>
             <td className="py-1 px-2 text-xs">{client.package}</td>
             <td className="py-1 px-2 text-xs">{client.joiningDate ? client.joiningDate.split('T')[0] : '-'}</td>
-            <td className="py-1 px-2 text-xs">{client.endDate ? client.endDate.split('T')[0] : '-'}</td>
+            <td className="py-1 px-2 text-xs">{effectiveEndDate ? effectiveEndDate.split('T')[0] : '-'}</td>
             <td className={`py-1 px-2 text-xs ${statusColor}`}>{statusText}</td>
 
             <td className="py-1 px-2">
@@ -1931,27 +1907,9 @@ const sendWhatsAppReminder = async (client: GymBill) => {
             Member ID: {selectedClient.memberId}
           </p>
           {(() => {
-            let effectiveEndDate = selectedClient.endDate?.trim();
-            if (!effectiveEndDate && Array.isArray(selectedClient.renewalHistory) && selectedClient.renewalHistory.length > 0) {
-              const latest = [...selectedClient.renewalHistory].reverse().find((r) => r.endDate?.trim());
-              if (latest) effectiveEndDate = latest.endDate.trim();
-            }
-            let isAct = selectedClient.status === "Active";
-            let displayStatus = selectedClient.status || "Inactive";
-            if (effectiveEndDate) {
-              const end = new Date(effectiveEndDate);
-              if (!isNaN(end.getTime())) {
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                end.setHours(0, 0, 0, 0);
-                isAct = end.getTime() >= today.getTime();
-                displayStatus = isAct ? "Active" : "Inactive";
-              }
-            }
+            const { label: displayStatus, colorClass } = getClientStatusInfo(selectedClient);
             return (
-              <span className={`text-sm font-semibold ${
-                isAct ? "text-green-600" : "text-red-600"
-              }`}>
+              <span className={`text-sm font-semibold ${colorClass}`}>
                 {displayStatus}
               </span>
             );

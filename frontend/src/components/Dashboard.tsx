@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { API_URI } from "../api/api";
 import { openDirectWhatsApp } from "../utils/whatsapp";
+import { getClientStatusInfo, isClientActive } from "../utils/clientStatus";
 
 import {
   BarChart,
@@ -46,6 +47,7 @@ export interface GymBill {
   package?: string;
   joiningDate?: string;
   endDate?: string;
+  renewalHistory?: Array<{ endDate?: string }>;
   ptAmount?: number;
   ptTrainer?: string;
 }
@@ -329,8 +331,8 @@ const Dashboard: React.FC<DashboardProps> = ({ onNavigateToRenewal }) => {
           })
         : gymbills;
 
-      const active = filteredGymBills.filter((g) => (g.status || "").toLowerCase() === "active").length;
-      const inactive = filteredGymBills.filter((g) => (g.status || "").toLowerCase() === "inactive").length;
+      const active = filteredGymBills.filter((g) => isClientActive(g)).length;
+      const inactive = filteredGymBills.filter((g) => !isClientActive(g)).length;
       setActiveCount(active);
       setInactiveCount(inactive);
       setTotalClients(filteredGymBills.length);
@@ -609,10 +611,10 @@ const Dashboard: React.FC<DashboardProps> = ({ onNavigateToRenewal }) => {
         });
         break;
       case "active_clients":
-        items = filterByDateRange(rawGymBills).filter((g) => (g.status || "").toLowerCase() === "active");
+        items = filterByDateRange(rawGymBills).filter((g) => isClientActive(g));
         break;
       case "inactive_clients":
-        items = filterByDateRange(rawGymBills).filter((g) => (g.status || "").toLowerCase() === "inactive");
+        items = filterByDateRange(rawGymBills).filter((g) => !isClientActive(g));
         break;
       case "pending_enquiries":
         items = rawInquiries.filter((i) => {
@@ -769,14 +771,16 @@ const Dashboard: React.FC<DashboardProps> = ({ onNavigateToRenewal }) => {
                     </div>
 
                     <div className="flex items-center gap-2 flex-shrink-0">
-                      <span
-                        className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${client.status === "Active"
-                            ? "bg-green-100 text-green-700"
-                            : "bg-red-100 text-red-700"
-                          }`}
-                      >
-                        {client.status || "Unknown"}
-                      </span>
+                      {(() => {
+                        const statusInfo = getClientStatusInfo(client);
+                        return (
+                          <span
+                            className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${statusInfo.badgeClass}`}
+                          >
+                            {statusInfo.label}
+                          </span>
+                        );
+                      })()}
                       <button
                         type="button"
                         onClick={(e) => {
@@ -1216,9 +1220,14 @@ const Dashboard: React.FC<DashboardProps> = ({ onNavigateToRenewal }) => {
                               <td className="px-4 py-3 font-medium text-gray-800">{item.client || "N/A"}</td>
                               <td className="px-4 py-3 text-gray-600">{item.contactNumber || "N/A"}</td>
                               <td className="px-4 py-3">
-                                <span className={`px-2 py-1 rounded text-xs font-semibold ${item.status === "Active" ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-800"}`}>
-                                  {item.status || "N/A"}
-                                </span>
+                                {(() => {
+                                  const statusInfo = getClientStatusInfo(item);
+                                  return (
+                                    <span className={`px-2 py-1 rounded text-xs font-semibold ${statusInfo.badgeClass}`}>
+                                      {statusInfo.label}
+                                    </span>
+                                  );
+                                })()}
                               </td>
                               <td className="px-4 py-3 font-semibold text-yellow-800">
                                 {activeStatKey === "monthly_gym" ? (
