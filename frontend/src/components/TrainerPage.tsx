@@ -239,7 +239,7 @@ export default function TrainerPage() {
     doc.text("One Life", 105, 22, { align: "center" });
     doc.setFontSize(8);
     doc.setFont("helvetica", "normal");
-    doc.text("Nagajothi Campus, Ilayarasanendal Road, (Opp. EB Office), Nadarajapuram, Kovilpatti, TN - 628502", 105, 29, { align: "center" });
+    doc.text("1, 41, East Coast Rd, VGP Layout, Palavakkam, Chennai, Tamil Nadu 600041", 105, 29, { align: "center" });
     doc.text("Phone: +91 97907 10332", 105, 35, { align: "center" });
 
 
