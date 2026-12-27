@@ -6,6 +6,7 @@ import {
   getDirectWhatsAppUrl,
   getWhatsAppDesktopAppUrl,
   getWhatsAppApiUrl,
+  MEMBERSHIP_RULES_POLICY_TEXT,
 } from "../utils/whatsapp";
 
 interface Trainer {
@@ -277,7 +278,8 @@ const GymBillForm: React.FC = () => {
         `📅 *Valid Till:* ${formData.endDate}\n` +
         `💰 *Amount Paid:* ₹${Number(formData.amountPaid || 0).toLocaleString("en-IN")}${ptText}${balanceText}\n\n` +
         `We're excited to have you on board. Stay fit & crush your goals! 🔥\n` +
-        `— *One2lifestyle fitness studio*`;
+        `— *One2lifestyle fitness studio*\n\n` +
+        `${MEMBERSHIP_RULES_POLICY_TEXT}`;
 
       const waWebLink = getDirectWhatsAppUrl(formData.contactNumber, greetingMsg);
       const waApiLink = getWhatsAppApiUrl(formData.contactNumber, greetingMsg);
@@ -397,10 +399,19 @@ const GymBillForm: React.FC = () => {
 
             <div className="p-5 space-y-4">
               <div>
-                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">
-                  Greeting Message Preview:
-                </p>
-                <div className="bg-yellow-50/70 p-3 rounded-xl border border-yellow-200 text-xs text-gray-700 whitespace-pre-wrap max-h-40 overflow-y-auto">
+                <div className="flex items-center justify-between mb-1.5">
+                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    Greeting Message Preview:
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => navigator.clipboard?.writeText(greetingModal.message)}
+                    className="text-[11px] font-semibold text-yellow-700 hover:text-yellow-900 bg-yellow-100 px-2 py-0.5 rounded cursor-pointer"
+                  >
+                    📋 Copy Message
+                  </button>
+                </div>
+                <div className="bg-yellow-50/70 p-3 rounded-xl border border-yellow-200 text-xs text-gray-700 whitespace-pre-wrap max-h-48 overflow-y-auto">
                   {greetingModal.message}
                 </div>
               </div>

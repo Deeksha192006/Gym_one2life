@@ -6,7 +6,7 @@ async function getPDFModules() {
   return { jsPDF, autoTable };
 }
 import { generateCurrentPackageBill, getInvoicePDFFile } from "../components/BillGenerator";
-import { formatWhatsAppPhone, getDirectWhatsAppUrl, openDirectWhatsApp, getWhatsAppDesktopAppUrl } from "../utils/whatsapp";
+import { formatWhatsAppPhone, getDirectWhatsAppUrl, openDirectWhatsApp, getWhatsAppDesktopAppUrl, MEMBERSHIP_RULES_POLICY_TEXT } from "../utils/whatsapp";
 
 import logo from  "../assets/logo.jpeg"
 import { API_URI } from "../api/api";
@@ -583,7 +583,8 @@ const fetchTrainers = async () => {
         `💰 *Amount Paid:* ₹${updatedClient.amountPaid}${ptText}${balanceText}\n\n` +
         `📎 Please find your invoice attached to this message.\n\n` +
         `Thank you for renewing your journey with *One2lifestyle*! Stay fit & strong! 💪🏋️‍♂️\n` +
-        `— *One2lifestyle fitness studio*`;
+        `— *One2lifestyle fitness studio*\n\n` +
+        `${MEMBERSHIP_RULES_POLICY_TEXT}`;
 
       const waLink = getDirectWhatsAppUrl(updatedClient.contactNumber, message);
 
@@ -975,6 +976,13 @@ const sendWhatsAppReminder = async (client: GymBill) => {
                     className="flex items-center gap-0.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold px-2 py-0.5 rounded cursor-pointer transition leading-tight"
                   >
                     📱 Remind
+                  </button>
+                  <button
+                    onClick={() => openDirectWhatsApp(client.contactNumber, MEMBERSHIP_RULES_POLICY_TEXT)}
+                    title="Send Membership Rules & Policy on WhatsApp"
+                    className="flex items-center gap-0.5 bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold px-2 py-0.5 rounded cursor-pointer transition leading-tight"
+                  >
+                    📋 Rules
                   </button>
                 </div>
               </div>
@@ -2179,6 +2187,16 @@ const sendWhatsAppReminder = async (client: GymBill) => {
                   className="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-2 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-sm cursor-pointer text-xs"
                 >
                   <span>💻 Open in WhatsApp Desktop App</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(renewalSuccess.message);
+                  }}
+                  className="w-full bg-yellow-100 hover:bg-yellow-200 text-yellow-900 font-semibold py-2 px-4 rounded-xl flex items-center justify-center gap-1.5 transition text-xs cursor-pointer"
+                >
+                  <span>📋 Copy Full Message & Rules</span>
                 </button>
 
                 <button

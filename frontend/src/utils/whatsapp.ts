@@ -68,4 +68,50 @@ export const openDirectWhatsApp = (phone?: string, message?: string): Window | n
   return window.open(url, "_blank");
 };
 
+export const MEMBERSHIP_RULES_POLICY_TEXT =
+  `*ONE TWO LIFESTYLE FITNESS STUDIO*\n` +
+  `*MEMBERSHIP RULES & PACKAGE POLICY*\n` +
+  `PALAVAKKAM, ECR, CHENNAI – 600041\n\n` +
+  `*1. Membership & Payment Rules*\n` +
+  `• Membership fees must be paid in advance.\n` +
+  `• Membership starts from the date of activation.\n` +
+  `• All packages have fixed validity periods.\n` +
+  `• Membership is strictly non-transferable.\n` +
+  `• No refunds or cancellations after activation.\n` +
+  `• Membership cannot be shared with another person.\n\n` +
+  `*2. Package Validity Rules*\n` +
+  `• Monthly, quarterly and annual packages are valid only for their respective periods.\n` +
+  `• Membership validity will not be extended for holidays, personal travel or absence.\n` +
+  `• No extensions will be provided for unused days.\n` +
+  `• Expired memberships must be renewed before entering the gym.\n` +
+  `• Promotional offers are subject to their stated terms.\n\n` +
+  `*3. Attendance & Gym Usage*\n` +
+  `• Members must register their attendance.\n` +
+  `• Follow gym timings strictly.\n` +
+  `• Proper gym attire and footwear are compulsory.\n` +
+  `• Bring your own workout towel.\n` +
+  `• Clean equipment after use.\n` +
+  `• Return weights and equipment to their proper places.\n\n` +
+  `*4. Discipline & Behaviour*\n` +
+  `• Respect trainers, staff and fellow members.\n` +
+  `• Misbehaviour, harassment or abusive language will not be tolerated.\n` +
+  `• Smoking and alcohol are strictly prohibited inside the gym.\n` +
+  `• Do not damage gym equipment.\n` +
+  `• Follow trainer and management instructions.\n\n` +
+  `*5. Personal Training*\n` +
+  `• Personal training is a separate paid service.\n` +
+  `• PT fees must be paid in advance.\n` +
+  `• PT sessions are subject to the agreed schedule and validity.\n` +
+  `• Personal training must be arranged through management.\n\n` +
+  `*6. Management Rights*\n` +
+  `Management reserves the right to:\n` +
+  `• Suspend membership for serious misconduct.\n` +
+  `• Change gym timings when necessary, with notice.\n` +
+  `• Update package prices and offers.\n` +
+  `• Take appropriate action against violations of gym rules.\n\n` +
+  `*THANK YOU!*\n` +
+  `_YOUR FITNESS. YOUR DISCIPLINE. YOUR SUCCESS._\n` +
+  `*ONE TWO LIFESTYLE FITNESS STUDIO*`;
+
+
 
